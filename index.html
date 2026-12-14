@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>割安株スクリーナー ファーストリテイリングと同業5社</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--band:#0f3157;--line:#22476f;--ink:#ffffff;--sub:#a9c3dc;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans JP",sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2{font-weight:300;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:14px}
+p{max-width:70ch}
+.scroll{overflow-x:auto}
+a{color:var(--sky)}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+
+header{padding:40px 0 20px}
+header h1{font-size:clamp(32px,5.2vw,52px);max-width:22ch}
+header .lead{color:var(--sub);margin:14px 0 0}
+.meta{font-size:13px;color:var(--sub);margin-top:10px}
+
+.tool{background:var(--band);padding:24px 0 30px;border-block:1px solid var(--line)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.presets button{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.presets button[aria-pressed=true]{background:var(--sky);color:var(--bg);border-color:var(--sky);font-weight:700}
+.pdesc{color:var(--sub);font-size:14px;margin:-6px 0 16px;min-height:1.6em}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 22px;margin-bottom:22px}
+.ctl label{display:block;font-size:13px;color:var(--sub)}
+.ctl b{color:var(--ink);font-size:17px;margin-left:6px}
+.ctl input{width:100%;accent-color:var(--pink);height:32px}
+.count{font-size:15px;margin-bottom:10px}
+.count strong{color:var(--pink);font-size:28px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--sub);font-weight:400}
+th button{all:unset;cursor:pointer;display:block;width:100%;text-align:inherit}
+th button:hover{color:var(--ink)}
+th[aria-sort] button::after{content:" ▼";color:var(--pink)}
+th[aria-sort=ascending] button::after{content:" ▲"}
+th:first-child,td:first-child{text-align:left}
+td:first-child small{display:block;color:var(--sub);font-size:12px}
+td.src{text-align:left;font-size:13px}
+tr.out td{opacity:.35}
+tr.in td:first-child{box-shadow:inset 4px 0 var(--pink);padding-left:14px}
+tr.me td:first-child{font-weight:700}
+.mark{color:var(--pink);font-weight:700}
+.bar{display:inline-block;height:8px;background:var(--sky);border-radius:4px;vertical-align:middle;margin-left:8px}
+.ng{color:var(--pink)}
+.foot{font-size:13px;color:var(--sub);margin-top:12px}
+
+.sec{padding:40px 0}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.cond div{border-top:3px solid var(--sky);padding-top:10px}
+.cond b{display:block;font-size:22px;font-weight:600}
+.cond span{color:var(--sub);font-size:14px}
+
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--band);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 4px;font-size:20px}
+.card .rk{color:var(--pink);font-weight:700;font-size:14px}
+.card dl{margin:10px 0 0}
+.card dt{font-size:12px;color:var(--sky);margin-top:10px}
+.card dd{margin:2px 0 0;font-size:15px}
+
+.calc{background:var(--band);border-left:4px solid var(--sky);border-radius:8px;padding:18px 22px;font-variant-numeric:tabular-nums;max-width:760px}
+.calc p{margin:6px 0}
+.calc .r{font-size:22px;color:var(--sky)}
+
+.pick{background:var(--sky);color:var(--bg)}
+.pick .w{padding:40px 20px}
+.pick h2{font-weight:600}
+.pick ol{margin:0;padding-left:1.3em;max-width:70ch}
+.pick li{margin:8px 0}
+.pick .risk{margin-top:16px;font-size:14px}
+
+footer{padding:28px 0 48px;font-size:13px;color:var(--sub)}
+footer li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<header class="w">
+  <h1>清原流でふるうと、残るのはABCマートとしまむら</h1>
+  <p class="lead">担当銘柄のファーストリテイリングと同業5社を、資料の5つの指標でふるい分けるスクリーナーです。流派ボタンで条件を切り替えるか、スライダーで自分の条件を作れます。表の見出しをクリックすると並べ替えます。</p>
+  <p class="meta">データ：EDINET DB（有価証券報告書ベース、市場指標は2026年12月14日時点）　3年「AIを用いた資産形成」第3回</p>
+</header>
+
+<section class="tool">
+ <div class="w">
+  <div class="presets" id="presets"></div>
+  <p class="pdesc" id="pdesc"></p>
+  <div class="ctl" id="ctl"></div>
+  <p class="count"><strong id="n">-</strong> 社が条件を満たす（全6社）</p>
+  <div class="scroll">
+   <table>
+    <thead><tr id="head"></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <p class="foot">NC比率＝（流動資産＋投資有価証券×0.7−負債合計）÷時価総額。CN-PER（キャッシュニュートラルPER）＝PER×（1−NC比率）。投資有価証券は、EDINET DBで総額が取れなかったため0として計算しています（実際より低めに出る＝慎重側）。株価（直近終値）はEDINET DBに表示がないため空欄です。「—」は取得できなかった値で、推測では埋めていません。</p>
+ </div>
+</section>
+
+<section class="sec w">
+  <h2>私の流派と条件：清原流の3条件</h2>
+  <p>手元の現金のわりに、本業を安く買える会社を探す清原流を選びました。</p>
+  <div class="cond">
+    <div><b>NC比率 0.3以上</b><span>時価総額の3割以上が実質的な現金</span></div>
+    <div><b>CN-PER 12倍以下</b><span>現金を除いた本業の値段が安い</span></div>
+    <div><b>ROE 8%以上</b><span>伊藤レポートの目安。最低限の稼ぐ力もある</span></div>
+  </div>
+</section>
+
+<section class="sec w">
+  <h2>NC比率の上位3社：堀と安い理由</h2>
+  <div class="top" id="top"></div>
+  <p class="foot">堀の型と安い理由は、指標と会社の事業内容から立てた見立てです。有価証券報告書で確かめるのが次の作業です。</p>
+</section>
+
+<section class="sec w">
+  <h2>NC比率の手計算（ABCマート）</h2>
+  <div class="calc">
+    <p>流動資産 344,847 − 負債合計 54,202 ＝ ネットキャッシュ 290,645（百万円）</p>
+    <p>290,645百万円 ÷ 時価総額 648,900百万円</p>
+    <p class="r">＝ 0.448 → NC比率 約0.45（表の値と一致）</p>
+    <p style="color:var(--sub);font-size:14px">CN-PER：14.0倍 ×（1 − 0.448）＝ 7.7倍。検算：PER 14.0 × ROE 0.121 ＝ 1.69 となり、PBR 1.63とほぼ一致します。</p>
+  </div>
+</section>
+
+<section class="pick">
+ <div class="w">
+  <h2>投資したい1社：ABCマート（2670）</h2>
+  <ol>
+    <li>NC比率0.45は6社で最も高く、時価総額の約半分が実質的な現金です。CN-PERは7.7倍で、本業をとても安く買えます。</li>
+    <li>ROEは12.1%で、目安の8%を超えています。現金が多いだけの「シケモク」ではなく、稼ぐ力もあります。配当利回りも2.86%あります。</li>
+    <li>担当のファーストリテイリングはROE 21.2%で6社の中で最も高いものの、PERが41.0倍あり、成長への期待がすでに株価に入っています。同じ小売なら、安く買えるABCマートを選びます。</li>
+  </ol>
+  <p class="risk">気をつける点：現金を使わずに貯めたままだと、株価は上がらないこともあります（清原流の落とし穴）。靴の市場が伸びにくいことも、安い理由かもしれません。</p>
+ </div>
+</section>
+
+<footer class="w">
+  <ul>
+    <li>ファーストリテイリングはIFRSのため、投資有価証券の区分がありません。</li>
+    <li>しまむらの配当利回りはEDINET DBに記載がなく、空欄にしています。</li>
+    <li>証券コード7606のEDINET DBの見出しは「TABAYAホールディングス」ですが、本文は旧社名ユナイテッドアローズとして書かれています。</li>
+    <li>決算期は、EDINET DBのFY2026の表示と提出日から読み取ったものです。</li>
+    <li>学習用の分析で、特定銘柄の売買を勧めるものではありません。</li>
+  </ul>
+</footer>
+
+<script>
+{
+const D=[
+ {n:"ファーストリテイリング",c:"9983",fy:"2026年8月期",u:"https://edinetdb.jp/company/E03217",px:null,cap:231000,per:41.0,pbr:7.82,ca:3020345,li:1703567,roe:21.2,dy:1.17,me:1},
+ {n:"しまむら",c:"8227",fy:"2026年2月期",u:"https://edinetdb.jp/company/8227",px:null,cap:7834,per:17.5,pbr:1.50,ca:321887,li:66122,roe:9.0,dy:null},
+ {n:"アンドエスティHD",c:"2685",fy:"2026年2月期",u:"https://edinetdb.jp/company/2685",px:null,cap:1467,per:14.6,pbr:1.70,ca:77644,li:57865,roe:11.95,dy:2.99},
+ {n:"ワークマン",c:"7564",fy:"2026年3月期",u:"https://edinetdb.jp/company/7564",px:null,cap:5107,per:24.7,pbr:3.32,ca:138440,li:31801,roe:14.3,dy:1.43},
+ {n:"TABAYAホールディングス",c:"7606",fy:"2026年3月期",u:"https://edinetdb.jp/company/7606",px:null,cap:729,per:10.9,pbr:1.58,ca:44292,li:29372,roe:15.3,dy:3.69},
+ {n:"エービーシー・マート",c:"2670",fy:"2026年2月期",u:"https://edinetdb.jp/company/2670",px:null,cap:6489,per:14.0,pbr:1.63,ca:344847,li:54202,roe:12.1,dy:2.86}
+];
+D.forEach(d=>{d.nc=(d.ca-d.li)/(d.cap*100);d.cn=d.per*(1-d.nc);d.chk=d.per*d.roe/100;d.gap=(d.chk/d.pbr-1)*100;});
+const S=[
+ {k:"per",l:"PER 上限",min:5,max:50,st:1,u:"倍"},
+ {k:"pbr",l:"PBR 上限",min:0.5,max:10,st:0.1,u:"倍"},
+ {k:"nc",l:"NC比率 下限",min:0,max:0.6,st:0.01,u:""},
+ {k:"cn",l:"CN-PER 上限",min:5,max:50,st:0.5,u:"倍"},
+ {k:"roe",l:"ROE 下限",min:0,max:25,st:0.5,u:"%"},
+ {k:"dy",l:"配当利回り 下限",min:0,max:4,st:0.1,u:"%"}
+];
+const ALL={per:50,pbr:10,nc:0,cn:50,roe:0,dy:0};
+const P=[
+ {id:"all",l:"すべて",d:"条件なし。6社をすべて表示します。",v:{}},
+ {id:"graham",l:"シケモク（グレアム）",d:"資産のわりに安い株。PBR 1.7倍以下 かつ NC比率 0.3以上。",v:{pbr:1.7,nc:0.3}},
+ {id:"kiyohara",l:"清原",d:"私の条件。NC比率 0.3以上、CN-PER 12倍以下、ROE 8%以上。",v:{nc:0.3,cn:12,roe:8}},
+ {id:"buffett",l:"バフェット",d:"稼ぐ力が高く、高すぎない株。ROE 12%以上 かつ PER 25倍以下。",v:{roe:12,per:25}}
+];
+const C=[
+ {k:"n",l:"銘柄",t:"s"},{k:"fy",l:"決算期",t:"s"},{k:"px",l:"株価<br>(円)"},{k:"cap",l:"時価総額<br>(億円)"},
+ {k:"per",l:"PER<br>(倍)"},{k:"pbr",l:"PBR<br>(倍)"},{k:"nc",l:"NC比率"},{k:"cn",l:"CN-PER<br>(倍)"},
+ {k:"roe",l:"ROE<br>(%)"},{k:"dy",l:"配当利回り<br>(%)"},{k:"gap",l:"検算 PER×ROE<br>(PBR比)"},{k:"u",l:"出典",t:"s",ns:1}
+];
+const st=Object.assign({},ALL);
+let sk="nc",sd=-1;
+const f=(x,d)=>x==null?"—":x.toFixed(d);
+const $=id=>document.getElementById(id);
+$("ctl").innerHTML=S.map(s=>`<div><label for="s-${s.k}">${s.l}<b id="v-${s.k}"></b></label><input type="range" id="s-${s.k}" min="${s.min}" max="${s.max}" step="${s.st}"></div>`).join("");
+$("presets").innerHTML=P.map(p=>`<button id="p-${p.id}" aria-pressed="false">${p.l}</button>`).join("");
+$("head").innerHTML=C.map(c=>`<th data-k="${c.k}">${c.ns?c.l:`<button type="button">${c.l}</button>`}</th>`).join("");
+document.querySelectorAll("#head th button").forEach(b=>b.addEventListener("click",()=>{
+ const k=b.parentElement.dataset.k;
+ if(sk===k)sd=-sd;else{sk=k;sd=C.find(c=>c.k===k).t==="s"?1:-1;}
+ draw();
+}));
+function pass(d){
+ return d.per<=st.per&&d.pbr<=st.pbr&&d.nc>=st.nc&&d.cn<=st.cn&&d.roe>=st.roe&&(st.dy<=0||(d.dy!=null&&d.dy>=st.dy));
+}
+function cmp(a,b){
+ const x=a[sk],y=b[sk];
+ if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;
+ return (typeof x==="string"?x.localeCompare(y,"ja"):x-y)*sd;
+}
+function draw(){
+ S.forEach(s=>{const v=st[s.k];$("s-"+s.k).value=v;$("v-"+s.k).textContent=(s.k=="nc"?v.toFixed(2):v)+s.u;});
+ document.querySelectorAll("#head th").forEach(th=>{
+  if(th.dataset.k===sk)th.setAttribute("aria-sort",sd>0?"ascending":"descending");else th.removeAttribute("aria-sort");
+ });
+ let n=0;
+ $("rows").innerHTML=[...D].sort(cmp).map(d=>{const ok=pass(d);if(ok)n++;
+  return `<tr class="${ok?"in":"out"}${d.me?" me":""}"><td>${ok?'<span class="mark">● </span>':""}${d.n}${d.me?"（担当）":""}<small>${d.c}</small></td><td>${d.fy}</td><td>${f(d.px,0)}</td><td>${d.cap.toLocaleString()}</td><td>${f(d.per,1)}</td><td>${f(d.pbr,2)}</td><td>${f(d.nc,2)}<span class="bar" style="width:${Math.max(2,d.nc*80)}px"></span></td><td>${f(d.cn,1)}</td><td>${f(d.roe,1)}</td><td>${f(d.dy,2)}</td><td${Math.abs(d.gap)>10?' class="ng"':""}>${d.chk.toFixed(2)}（${d.gap>=0?"+":""}${d.gap.toFixed(0)}%）</td><td class="src"><a href="${d.u}" target="_blank" rel="noopener">EDINET DB</a></td></tr>`;}).join("");
+ $("n").textContent=n;
+}
+function preset(p){
+ Object.assign(st,ALL,p.v);
+ P.forEach(q=>$("p-"+q.id).setAttribute("aria-pressed",q===p));
+ $("pdesc").textContent=p.d;
+ draw();
+}
+P.forEach(p=>$("p-"+p.id).addEventListener("click",()=>preset(p)));
+S.forEach(s=>$("s-"+s.k).addEventListener("input",e=>{st[s.k]=+e.target.value;P.forEach(q=>$("p-"+q.id).setAttribute("aria-pressed","false"));$("pdesc").textContent="自分で調整中の条件です。";draw();}));
+const T=[
+ {r:"1位",n:"エービーシー・マート",k:"NC比率 0.45 / CN-PER 7.7倍 / ROE 12.1%",m:"規模の効率。靴の大量仕入れと全国の店舗網、自社ブランドで、価格と品ぞろえの両方で強い。",w:"靴の市場は大きく伸びにくく、成長への期待が低い。現金を多く持つのに使い道が見えないと評価されにくい（バリュートラップの可能性）。"},
+ {r:"2位",n:"しまむら",k:"NC比率 0.33 / CN-PER 11.8倍 / ROE 9.0%",m:"コスト優位。メーカーから仕入れて安く売る仕組みと、郊外に広がる約2,200店の店舗網。",w:"自己資本比率が高く、お金を使い切れていないためROEが9.0%と低め。売上のほとんどが国内で、成長の余地が小さいと見られている。"},
+ {r:"3位",n:"ワークマン",k:"NC比率 0.21 / CN-PER 19.5倍 / ROE 14.3%",m:"コスト優位とブランド。売上の約6割がプライベート商品で、高機能なのに安い。",w:"実は3社の中では安くない（PER 24.7倍）。一般客向けの伸びが鈍ると、期待がはがれて株価が下がるおそれがある。清原流の条件は満たさない。"}
+];
+$("top").innerHTML=T.map(t=>`<div class="card"><span class="rk">${t.r}</span><h3>${t.n}</h3><span style="font-size:13px;color:var(--sub)">${t.k}</span><dl><dt>堀（MOAT）の型</dt><dd>${t.m}</dd><dt>安い理由・落とし穴</dt><dd>${t.w}</dd></dl></div>`).join("");
+preset(P[2]);
+}
+</script>
+</body>
+</html>
